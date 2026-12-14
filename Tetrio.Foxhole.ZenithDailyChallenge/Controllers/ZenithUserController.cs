@@ -46,7 +46,7 @@ public class ZenithUserController(TetrioApi api, TetrioContext context) : BaseCo
         var daysSinceMonday = ((int)today.DayOfWeek - (int)DayOfWeek.Monday + 7) % 7;
         var startOfWeek = today.Date.AddDays(-daysSinceMonday);
 
-        var topRunWeekly = await context.Runs.AsNoTracking().Where(x => x.User.Id == user.Id && x.PlayedAt >= startOfWeek).OrderByDescending(x => x.Altitude).FirstOrDefaultAsync();
+        var topRunWeekly = await context.Runs.AsNoTracking().Where(x => x.UserId == user.Id && x.PlayedAt >= startOfWeek).OrderByDescending(x => x.Altitude).FirstOrDefaultAsync();
 
         var altitudes = await context.Runs.AsNoTracking().Where(x => x.User.Id == user.Id).GroupBy(x => x.User.Id).Select(x => new
         {
@@ -110,6 +110,7 @@ public class ZenithUserController(TetrioApi api, TetrioContext context) : BaseCo
             Runs = runCount,
             TopAltitude = topRun?.Altitude ?? 0,
             TopAltitudeWeekly = topRunWeekly?.Altitude ?? 0,
+            TotalAltitude = totalAltitude,
             GarbageSend = totalGarbageSend,
             GarbageCleared = totalGarbageCleared,
             Kos = totalKOs,
